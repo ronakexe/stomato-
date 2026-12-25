@@ -29,6 +29,7 @@ body > header.container { padding-block: 0.5rem; }
 .site-nav a { text-decoration: none; color: var(--green); }
 .site-nav a:hover { color: var(--red); text-decoration: underline; }
 .site-nav .brand { color: var(--red); font-size: 1.25rem; font-weight: 700; }
+.site-nav .brand img { width: 2.5rem; height: 2.5rem; margin-right: 0.4rem; vertical-align: middle; }
 
 /* Green bands */
 .band {
