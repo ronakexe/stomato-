@@ -1,18 +1,17 @@
-/* 60% white, 30% leaf green, 10% tomato red. No other colors. */
+/* White background, leaf green for everything else. */
 :root[data-theme="light"] {
   --white: #ffffff;
   --green: #1f4d3a;
-  --red: #c8321f;
 
   --pico-background-color: var(--white);
   --pico-color: var(--green);
   --pico-h1-color: var(--green);
   --pico-h2-color: var(--green);
   --pico-h3-color: var(--green);
-  --pico-primary: var(--red);
+  --pico-primary: var(--green);
   --pico-primary-hover: var(--green);
-  --pico-primary-underline: var(--red);
-  --pico-primary-focus: var(--red);
+  --pico-primary-underline: var(--green);
+  --pico-primary-focus: var(--green);
   --pico-table-border-color: var(--green);
   --pico-border-radius: 0;
 }
@@ -20,16 +19,21 @@
 html { scroll-behavior: smooth; }
 section { margin: 0; padding: 4rem 0; }
 .container { max-width: 1000px; }
+@media (min-width: 576px) { .container { max-width: min(1000px, calc(100% - 3rem)); } }
 h2 { max-width: 24ch; margin-bottom: 1.5rem; font-size: 2rem; line-height: 1.2; text-wrap: balance; }
 h3 { margin-bottom: 0.5rem; font-size: 1.2rem; line-height: 1.35; }
 p { max-width: 65ch; }
 
 /* Navigation */
-body > header.container { padding-block: 0.5rem; }
+body > header.container { padding-block: 0; }
+.site-nav li { padding-top: 0; padding-bottom: 0; }
+.site-nav li a { margin-block: 0; padding-block: 0.5rem; }
 .site-nav a { text-decoration: none; color: var(--green); }
-.site-nav a:hover { color: var(--red); text-decoration: underline; }
-.site-nav .brand { color: var(--red); font-size: 1.25rem; font-weight: 700; }
-.site-nav .brand img { width: 2.5rem; height: 2.5rem; margin-right: 0.4rem; vertical-align: middle; }
+.site-nav a:hover { color: var(--green); text-decoration: underline; }
+.site-nav .brand { display: block; }
+.site-nav .brand img { width: 3rem; height: 3rem; vertical-align: middle; }
+.site-nav .brand { margin-block: 0; padding-block: 0; }
+.site-nav ul { margin-block: 0; }
 
 /* Green bands */
 .band {
@@ -62,7 +66,7 @@ body > header.container { padding-block: 0.5rem; }
 #team table { margin: 0; }
 #team th { width: 36.7%; padding-left: 0; font-weight: 700; }
 
-footer.band { padding: 1.5rem 0; background: var(--red); }
+footer.band { padding: 1.5rem 0; }
 footer p { margin: 0; }
 
 @media (max-width: 700px) {
@@ -70,11 +74,10 @@ footer p { margin: 0; }
   .intro { padding: 3.5rem 0; }
   h2 { font-size: 1.6rem; }
   .row { grid-template-columns: 1fr; }
-  .site-nav { flex-direction: column; align-items: flex-start; padding: 0.75rem 0; }
+  .site-nav { flex-direction: column; align-items: flex-start; padding: 0.25rem 0; }
   .site-nav ul:nth-of-type(n) { flex-wrap: wrap; margin-left: 0; }
   .site-nav li { padding-left: 0; padding-right: 1rem; }
   .site-nav li a { margin-left: 0; padding-left: 0; }
   #team th { width: 50%; }
-  .site-nav li { padding-top: 0.35rem; padding-bottom: 0.35rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
